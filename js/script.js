@@ -65,7 +65,7 @@ const sidebar = document.querySelector('.sidebar');
 const mainContent = document.querySelector('.main-content');
 
 document.addEventListener('keydown', e => {
-  if(e.key === "Escape"){ // press ESC to toggle sidebar
+  if(e.key === "Escape"){
     sidebar.classList.toggle('collapsed');
     mainContent.classList.toggle('expanded');
   }
@@ -79,19 +79,22 @@ const searchInputs = document.querySelectorAll('.search-input');
 searchInputs.forEach(input => {
   input.addEventListener('keyup', function(){
     const filter = this.value.toUpperCase();
-    const table = this.nextElementSibling; // assumes table follows input
+    const table = this.nextElementSibling;
     if(!table) return;
+
     const tr = table.getElementsByTagName("tr");
 
-    for(let i = 1; i < tr.length; i++){ // skip header
+    for(let i = 1; i < tr.length; i++){
       let tdFound = false;
       const tds = tr[i].getElementsByTagName("td");
+
       for(let j = 0; j < tds.length; j++){
         if(tds[j].textContent.toUpperCase().indexOf(filter) > -1){
           tdFound = true;
           break;
         }
       }
+
       tr[i].style.display = tdFound ? "" : "none";
     }
   });
@@ -104,26 +107,67 @@ const addButtons = document.querySelectorAll('button');
 
 addButtons.forEach(btn => {
   btn.addEventListener('click', () => {
-    // Only alert if button is not modal-related (to avoid double alerts)
-    if(!btn.classList.contains('add-member-btn') && !btn.classList.contains('add-visitor-btn')){
+    if(
+      !btn.classList.contains('add-member-btn') &&
+      !btn.classList.contains('add-visitor-btn')
+    ){
       alert(`${btn.textContent} clicked! (Frontend placeholder)`);
     }
   });
 });
 
 /* =========================
-   CHECKBOX HIGHLIGHT (Attendance)
+   CHECKBOX HIGHLIGHT
 ========================= */
 const tables = document.querySelectorAll('table');
+
 tables.forEach(table => {
   table.addEventListener('change', e => {
     if(e.target.type === 'checkbox'){
       const row = e.target.closest('tr');
+
       if(e.target.checked){
-        row.style.backgroundColor = '#dff0d8'; // green for present
+        row.style.backgroundColor = '#dff0d8';
       } else {
         row.style.backgroundColor = '';
       }
     }
   });
 });
+
+/* =========================
+   ROLE-BASED LOGIN SYSTEM
+========================= */
+const loginForm = document.getElementById('loginForm');
+
+if(loginForm){
+  loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    // SUPER ADMIN
+    if(username === "superadmin" && password === "1234"){
+      alert("Welcome Super Admin");
+      window.location.href = "superadmin-dashboard.html";
+    }
+
+    // CHURCH ADMIN
+    else if(username === "admin" && password === "1234"){
+      alert("Welcome Church Admin");
+      window.location.href = "dashboard.html";
+    }
+
+    // MEMBER
+    else if(username === "member" && password === "1234"){
+      alert("Welcome Member");
+      window.location.href = "member-dashboard.html";
+    }
+
+    // INVALID
+    else{
+      alert("Invalid login details");
+    }
+  });
+}
